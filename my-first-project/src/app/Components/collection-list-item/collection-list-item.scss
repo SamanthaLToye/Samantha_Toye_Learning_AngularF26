@@ -1,10 +1,10 @@
 /**********************************************************
 Samantha Toye      ID: 0890022           Class: MAD307-001
-DATE MODIFIED: 09/28/2026
+DATE MODIFIED: 11/29/2026
 *********************************************************/
 .collection-card {
-  border: 2px solid #365773;
-  background-color: lightgrey;
+  border: 2px solid var(--mat-sys-on-primary-container);
+  background-color: var(--mat-sys-surface-container-highest);
   border-radius: 8px;
   padding: 16px;
   margin-bottom: 16px;
