@@ -4,8 +4,22 @@ import { Router } from '@angular/router';
 import { CollectionServ } from '../../services/collection-serv';
 import { collection } from '../../shared/collection';
 import { crossRefMint, keywordValidator } from '../../shared/custVal';
+import { MatError, MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
+import { MatInput } from '@angular/material/input';
+import { MatOption, MatSelect } from '@angular/material/select';
+import { MatButton } from '@angular/material/button';
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [
+    ReactiveFormsModule,
+    MatFormField,
+    MatInput,
+    MatError,
+    MatLabel,
+    MatHint,
+    MatSelect,
+    MatOption,
+    MatButton,
+  ],
   selector: 'app-collection-form',
   styleUrl: './collection-form.scss',
   templateUrl: './collection-form.html',
@@ -19,23 +33,26 @@ export class CollectionForm {
   protected isEditMode = computed(() => this.id() !== undefined);
   //read the first input from collection form using viewChild
   readonly firstRun = viewChild.required<ElementRef<HTMLInputElement>>('firstField');
-  protected collectForm = this.fb.nonNullable.group({
-    name: ['', [Validators.required, Validators.minLength(3), keywordValidator]],
-    category: ['Collectible'],
-    value: [0, Validators.required],
-    condition: ['Mint'],
-    },{
-    validators: [crossRefMint]
-  });
+  protected collectForm = this.fb.nonNullable.group(
+    {
+      name: ['', [Validators.required, Validators.minLength(3), keywordValidator]],
+      category: ['Collectible'],
+      value: [0, Validators.required],
+      condition: ['Mint'],
+    },
+    {
+      validators: [crossRefMint],
+    },
+  );
   constructor() {
     effect(() => {
       const id = this.id();
       if (id === undefined) {
         return;
-        }
-        const collection = this.collectionServ.getCollection(Number(id));
-        if (collection) {
-          this.collectForm.patchValue({ ...collection, condition: collection.condition });
+      }
+      const collection = this.collectionServ.getCollection(Number(id));
+      if (collection) {
+        this.collectForm.patchValue({ ...collection, condition: collection.condition });
       }
     });
     //By adding this in the constructor it is part of the initial page build, where if we had it in the ngOnInit it wouldn't work because the lifecycle would already be done before it's added.
@@ -44,18 +61,18 @@ export class CollectionForm {
     });
   }
   protected onSubmit(): void {
-    if (this.collectForm.invalid){
+    if (this.collectForm.invalid) {
       return;
-      }
+    }
     const formValue = this.collectForm.getRawValue();
     const id = this.isEditMode() ? Number(this.id()) : this.collectionServ.nextId();
 
     if (this.isEditMode()) {
-     this.collectionServ.updateCollection({ id, ...formValue } as collection);
+      this.collectionServ.updateCollection({ id, ...formValue } as collection);
     } else {
       this.collectionServ.addCollection({ id, ...formValue } as collection);
-      }
-      this.collectForm.reset();
-      this.router.navigate(['/items']);
+    }
+    this.collectForm.reset();
+    this.router.navigate(['/items']);
   }
 }

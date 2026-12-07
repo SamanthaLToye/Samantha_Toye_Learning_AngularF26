@@ -1,0 +1,13 @@
+.collection-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 600px;
+}
+mat-form-field {
+  width: 100%;
+}
+mat-hint {
+  white-space: nowrap;
+}

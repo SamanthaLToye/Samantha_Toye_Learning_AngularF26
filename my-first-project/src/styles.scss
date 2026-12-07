@@ -38,9 +38,9 @@ TABLE OF CONTENTS
 *********************************************************/
 
 /*1. CSS FULL RESET ***************************************/
-* {
-  margin: 0px;
-  padding: 0px;
+  *,
+  *::before,
+  *::after {
   box-sizing: border-box;
 }
 

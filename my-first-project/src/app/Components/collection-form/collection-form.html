@@ -1,53 +1,66 @@
 <h2>{{ isEditMode() ? 'Edit Collection' : 'Add Item' }}</h2>
 <form class="collection-form" [formGroup]="collectForm" (ngSubmit)="onSubmit()">
-  <label>
-  <input #firstField type="text" formControlName="name" />
-  </label>
-  @if (collectForm.controls.name.touched && collectForm.controls.name.invalid){
-    <p class="error">Name is required.</p>
-  }
-  @if (collectForm.controls.name.touched && collectForm.controls.name.hasError('minlength')){
-    <p class="error">Name needs to be at least 3 characters minimum.</p>
-  }
-  @if (collectForm.controls.name.touched && collectForm.controls.name.hasError('banKeyword')){
-    <p class="error">That keyword is not allowed for item name.</p>
-  }
-<label>
-  <select formControlName="category">
-    <option value="" disabled selected>Select Category</option>
-    <option value="Trading Card">Trading Card</option>
-    <option value="Figure">Figure</option>
-    <option value="Collectible">Collectible</option>
-    <option value="Mock Collection">Mock Collection</option>
-  </select>
-</label>
-  @if (collectForm.controls.category.touched && collectForm.controls.category.hasError('required')){
-    <p class="error">Category is required.</p>
-  }
-<label>
-  <input formControlName="value" placeholder="Value" />
-</label>
-@if (collectForm.controls.value.touched && collectForm.controls.value.hasError('required')){
-  <p class="error">Value is required.</p>
-}
-<label>
-  <select formControlName="condition">
-    <option value="" disabled selected>Select Item Condition</option>
-    <option value="Mint">Mint</option>
-    <option value="Near Mint">Near Mint</option>
-    <option value="Good">Good</option>
-    <option value="Poor">Poor</option>
-  </select>
-</label>
-  @if (collectForm.controls.condition.touched && collectForm.controls.condition.hasError('required')){
-    <p class="error">Condition is required.</p>
-  }
+  <!-- Part 2: Assignment 10 Steps 8(mat-form-field), 10(hint), 11(mat-error - remove touched and invalid checks)-->
+  <mat-form-field appearance="outline">
+    <mat-label>Item Name</mat-label>
+  <input matInput #firstField type="text" formControlName="name" />
+    <mat-hint>Hint: Minimum 3 characters is required</mat-hint>
 
-  @if (collectForm.touched && collectForm.hasError('crossRefMint')) {
+  @if (collectForm.controls.name.hasError('required')){
+    <mat-error>Name is required.</mat-error>
+  }
+  @else if (collectForm.controls.name.hasError('minlength')){
+    <mat-error>Name needs to be at least 3 characters minimum.</mat-error>
+  }
+  @else if (collectForm.controls.name.hasError('banKeyword')){
+    <mat-error>That keyword is not allowed for item name.</mat-error>
+  }
+  </mat-form-field>
+  <!-- Part 2: Assignment 10 Steps 8(mat-form-field), 9(mat-select), 11(mat-error)-->
+<mat-form-field appearance="outline">
+<mat-label>Category</mat-label>
+  <mat-select formControlName="category">
+    <mat-option value="" disabled>Select Category</mat-option>
+    <mat-option value="Trading Card">Trading Card</mat-option>
+    <mat-option value="Figure">Figure</mat-option>
+    <mat-option value="Collectible">Collectible</mat-option>
+    <mat-option value="Mock Collection">Mock Collection</mat-option>
+  </mat-select>
+
+  @if (collectForm.controls.category.hasError('required')){
+    <mat-error>Category is required.</mat-error>
+  }
+</mat-form-field>
+  <!-- Part 2: Assignment 10 Steps 8(mat-form-field), 11(mat-error)-->
+<mat-form-field appearance="outline">
+<mat-label>Value</mat-label>
+  <input matInput formControlName="value" placeholder="Value" />
+
+@if (collectForm.controls.value.hasError('required')){
+  <mat-error>Value is required.</mat-error>
+}
+</mat-form-field>
+  <!-- Part 2: Assignment 10 Steps 8(mat-form-field), 9(mat-select), 11(mat-error)-->
+  <mat-form-field appearance="outline">
+    <mat-label>Item Condition</mat-label>
+  <mat-select formControlName="condition">
+    <mat-option value="" disabled>Select Item Condition</mat-option>
+    <mat-option value="Mint">Mint</mat-option>
+    <mat-option value="Near Mint">Near Mint</mat-option>
+    <mat-option value="Good">Good</mat-option>
+    <mat-option value="Poor">Poor</mat-option>
+  </mat-select>
+
+  @if (collectForm.controls.condition.hasError('required')){
+    <mat-error>Condition is required.</mat-error>
+  }
+</mat-form-field>
+
+  @if (collectForm.hasError('crossRefMint')) {
     <p class="error">Mint condition needs to have a value of $50 or more.</p>
   }
-
-  <button type="submit" [disabled]="collectForm.invalid">
+  <!-- Part 2: Assignment 10 Steps 12(matButton) -->
+  <button matButton="filled" type="submit" [disabled]="collectForm.invalid">
     {{ isEditMode() ? 'Save Changes' : 'Add Item' }}
   </button>
 </form>
