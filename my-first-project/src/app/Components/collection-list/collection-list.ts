@@ -11,6 +11,7 @@ import { MatProgressBar } from '@angular/material/progress-bar';
 import { MatTab, MatTabGroup } from '@angular/material/tabs';
 import { MatButton } from '@angular/material/button';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   imports: [
@@ -36,6 +37,7 @@ import { MatPaginator, PageEvent } from '@angular/material/paginator';
 export class CollectionList {
   CollectionServ = inject(CollectionServ);
   protected savedServ = inject(SavedServ);
+  private readonly snackBar = inject(MatSnackBar);
 
   collectible = this.CollectionServ.CollectionList;
 
@@ -82,10 +84,14 @@ export class CollectionList {
     this.savedServ.setSearchQuery(input.value);
     this.pageIndex.set(0);
   }
+  //add the snackBar to remove item
   handleItemClick(event: collectionEv): void {
     console.log(`Collectible ID ${event.id} action: ${event.action}`);
-
-    //add the event to list component from service for removing
-    this.CollectionServ.removeCollection(event.id);
+    if (event.action === 'remove') {
+      this.CollectionServ.removeCollection(event.id);
+      this.snackBar.open('Item deleted', 'Dismiss', {
+        duration: 3000,
+      });
+    }
   }
 }

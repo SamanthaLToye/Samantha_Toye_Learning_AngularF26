@@ -8,6 +8,7 @@ import { MatError, MatFormField, MatHint, MatLabel } from '@angular/material/for
 import { MatInput } from '@angular/material/input';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { MatButton } from '@angular/material/button';
+import { MatSnackBar } from '@angular/material/snack-bar';
 @Component({
   imports: [
     ReactiveFormsModule,
@@ -28,6 +29,7 @@ export class CollectionForm {
   private fb = inject(FormBuilder);
   private collectionServ = inject(CollectionServ);
   private router = inject(Router);
+  private readonly snackBar = inject(MatSnackBar);
 
   id = input<string>();
   protected isEditMode = computed(() => this.id() !== undefined);
@@ -67,10 +69,17 @@ export class CollectionForm {
     const formValue = this.collectForm.getRawValue();
     const id = this.isEditMode() ? Number(this.id()) : this.collectionServ.nextId();
 
+    //added snackBar to update and add item
     if (this.isEditMode()) {
       this.collectionServ.updateCollection({ id, ...formValue } as collection);
+      this.snackBar.open('Item updated', 'Dismiss', {
+        duration: 3000,
+      });
     } else {
       this.collectionServ.addCollection({ id, ...formValue } as collection);
+      this.snackBar.open('Item added', 'Dismiss', {
+        duration: 3000,
+      });
     }
     this.collectForm.reset();
     this.router.navigate(['/items']);
