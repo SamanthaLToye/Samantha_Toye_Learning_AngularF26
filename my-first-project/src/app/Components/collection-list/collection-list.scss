@@ -1,25 +1,64 @@
 /**********************************************************
 Samantha Toye      ID: 0890022           Class: MAD307-001
-DATE MODIFIED: 09/28/2026
+DATE MODIFIED: 12/07/2026
 *********************************************************/
 .list-container {
   max-width: 1200px;
   margin: 40px auto;
   padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.items-count {
+  margin: 0;
+  font-weight: 500;
+}
+.browser-note {
+  font-size: 0.85rem;
+  padding: 6px 12px;
+  display: inline-block;
+  width: fit-content;
+  border-radius: 8px;
+  background-color: var(--mat-sys-surface-container);
+  color: var(--mat-sys-on-surface);
+}
+.search-field {
+  width: 100%;
+  max-width: 420px;
+}
+.cards-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+  padding-top: 16px;
+
   app-collection-list-item {
     display: block;
     width: 100%;
   }
 }
+.overview-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--mat-sys-primary);
+}
 @media screen and (max-width: 900px) {
-  .list-container {
+  .cards-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 @media screen and (max-width: 600px){
-  .list-container {
+  .cards-grid {
     grid-template-columns: 1fr;
   }
 }

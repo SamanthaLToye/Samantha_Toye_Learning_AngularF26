@@ -5,9 +5,27 @@ import { CollectionServ } from '../../services/collection-serv';
 import { RouterLink } from '@angular/router';
 import { CommonModule, DecimalPipe, } from '@angular/common';
 import { SavedServ } from '../../services/saved-serv';
+import { MatFormField, MatInput, MatLabel } from '@angular/material/input';
+import { MatIcon } from '@angular/material/icon';
+import { MatProgressBar } from '@angular/material/progress-bar';
+import { MatTab, MatTabGroup } from '@angular/material/tabs';
+import { MatButton } from '@angular/material/button';
 
 @Component({
-  imports: [RouterLink, CollectionListItem, CommonModule, DecimalPipe],
+  imports: [
+    RouterLink,
+    CollectionListItem,
+    CommonModule,
+    DecimalPipe,
+    MatFormField,
+    MatIcon,
+    MatProgressBar,
+    MatTab,
+    MatTabGroup,
+    MatButton,
+    MatLabel,
+    MatInput,
+  ],
   selector: 'app-collection-list',
   styleUrl: './collection-list.scss',
   templateUrl: './collection-list.html',
@@ -17,9 +35,8 @@ export class CollectionList {
   CollectionServ = inject(CollectionServ);
   protected savedServ = inject(SavedServ);
 
-
   collectible = this.CollectionServ.CollectionList;
- //add in a computed to the collection list for the search key query
+  //add in a computed to the collection list for the search key query
   protected filteredItems = computed(() => {
     const query = this.savedServ.searchQuery().trim().toLowerCase();
     const items = this.collectible();
@@ -32,7 +49,7 @@ export class CollectionList {
     return items.filter(
       (item) =>
         (item.name ?? '').toLowerCase().includes(query) ||
-        (item.category ?? '').toLowerCase().includes(query)
+        (item.category ?? '').toLowerCase().includes(query),
     );
   });
   //update the search query signal as user enters name or category

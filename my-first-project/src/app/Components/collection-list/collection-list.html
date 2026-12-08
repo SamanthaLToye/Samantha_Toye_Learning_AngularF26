@@ -1,34 +1,54 @@
 <div class="list-container">
-  <!-- built in pipe here for number on page results-->
-  <p>Items Listed: {{ CollectionServ.collectionCount() | number:'1.0-0' }}</p><br>
-  <p style="font-size: 0.8rem; margin-bottom: 100px; background-color: lightgray; padding: 6px 12px; display: inline-block; border-radius: 8px">
-    Note: Changes are saved on the browser only and will not change server settings.
-  </p>
-  <!-- Filter List from search query -->
-  <div class="search-bar">
-    <label for="collectionSearch">Search:</label>
-    <input id="collectionSearch"
+  <div class="list-header">
+  <p class="items-count">Items Listed: {{ CollectionServ.collectionCount() | number:'1.0-0' }}</p>
+  <!-- Part 3 A.10 unique material components added: mat-form-field, mat-label, matInput, mat-icon, button,
+   new components: mat-progress-bar, mat-tab-group -->
+
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-label>Search</mat-label>
+    <input
+      matInput
+      id="collectionSearch"
            type="text"
            placeholder="Filter search by name or category"
            [value]="savedServ.searchQuery()"
            (input)="onSearchChange($event)"
            />
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
   </div>
+<p class="browser-note">
+  Note: Changes are saved on the browser only and will not change server settings.
+</p>
 
 @if (CollectionServ.isLoading()) {
+  <mat-progress-bar mode="indeterminate" />
   <p class="loading-message">Loading Collection Data...</p>
 } @else if (CollectionServ.error()) {
-  <p class="error-message" style="color: red;">{{ CollectionServ.error() }}</p>
+  <p class="error-message">{{ CollectionServ.error() }}</p>
 } @else {
-  <!--Use a @for and include the track expression, and an @empty block -->
+  <mat-tab-group>
+    <mat-tab label="Collection Cards">
+      <div class="cards-grid">
   @for (c of filteredItems(); track c.id){
-    <!--Added the appHoverStyle here -->
-    <app-collection-list-item [hoverColor]="'#5d87c1'" [item]="c" (itemClicked)="handleItemClick($event)">
-    </app-collection-list-item>
+
+    <app-collection-list-item [hoverColor]="'#5d87c1'" [item]="c" (itemClicked)="handleItemClick($event)"/>
   } @empty {
     <p>No Collectibles in your collection list.</p>
   }
+      </div>
+    </mat-tab>
+    <mat-tab label="All Items Overview">
+      @for (c of filteredItems(); track c.id){
+        <div class="overview-row">
+          <span><strong>{{ c.name }}</strong> - {{ c.category }} (${{ c.value }})</span>
+          <button matButton="outlined" [routerLink]="['/items', c.id]">View Details</button>
+          </div>
+      } @empty {
+        <p>No Collectibles in your collection list.</p>
+      }
+    </mat-tab>
+  </mat-tab-group>
 }
-  <br><br>
   <p class="config-info" style="margin-top: 600px;">Website: {{ CollectionServ.apiBaseUrl }}</p>
 </div>

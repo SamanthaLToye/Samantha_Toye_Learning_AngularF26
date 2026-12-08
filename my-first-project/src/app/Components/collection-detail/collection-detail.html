@@ -1,24 +1,42 @@
 <div class="detail-container">
 @if (item()){
-  <h1>{{ item()?.name }}</h1>
-  <p><strong>Category:</strong>{{ item()?.category }}</p>
-  <p><strong>Value:</strong>{{ item()?.value }}</p>
-  <p><strong>Condition:</strong>{{ item()?.condition || 'Not Specified' }}</p>
+  <!-- Part 3 A.10 unique material components added:
+  mat-card - header, title, subtitle, content, actions, button, icon - bookmark -->
+  <mat-card appearance="outlined">
+  <mat-card-header>
+  <mat-card-title>{{ item()?.name }}</mat-card-title>
+  <mat-card-subtitle>{{ item()?.category }}</mat-card-subtitle>
+  </mat-card-header>
 
-  <div class="button-list">
-    <a [routerLink]="['/items/edit', item()?.id]" class="edit-btn">Edit Item</a>
+  <mat-card-content>
+  <p><strong>Value: </strong>{{ item()?.value }}</p>
+  <p><strong>Condition: </strong>{{ item()?.condition || 'Not Specified' }}</p>
+  </mat-card-content>
+
+  <mat-card-actions class="button-list">
+    <a matButton="filled" [routerLink]="['/items/edit', item()?.id]" >
+      <mat-icon>edit</mat-icon>
+      Edit Item</a>
+
     @if (item()?.id !== undefined) {
     <button
+      matButton="outlined"
       type="button"
-      class="save-btn"
       (click)="onToggleSave(toNumber(item()!.id))"
       >
+      <mat-icon>{{ savedServ.isSaved(toNumber(item()!.id)) ? 'bookmark_remove' : 'bookmark_add' }}</mat-icon>
       {{ savedServ.isSaved(toNumber(item()!.id)) ? 'Unsave' : 'Save' }}
     </button>
     }
-  </div>
+  </mat-card-actions>
+  </mat-card>
+
 } @else {
+  <mat-card appearance="outlined">
+    <mat-card-content>
   <p>Item not found.</p>
+    </mat-card-content>
+  </mat-card>
 }
 </div>
 

@@ -2,9 +2,22 @@ import { Component, computed, inject, input, OnDestroy, OnInit } from '@angular/
 import { CollectionServ } from '../../services/collection-serv';
 import { RouterLink, Router } from '@angular/router';
 import { SavedServ } from '../../services/saved-serv';
+import { MatCard, MatCardActions, MatCardContent, MatCardHeader, MatCardSubtitle, MatCardTitle } from '@angular/material/card';
+import { MatIcon } from '@angular/material/icon';
+import { MatButton } from '@angular/material/button';
 
 @Component({
-  imports: [RouterLink],
+  imports: [
+    RouterLink,
+    MatCardHeader,
+    MatCardTitle,
+    MatCardSubtitle,
+    MatCardContent,
+    MatCardActions,
+    MatIcon,
+    MatCard,
+    MatButton,
+  ],
   selector: 'app-collection-detail',
   styleUrl: './collection-detail.scss',
   templateUrl: './collection-detail.html',
@@ -15,7 +28,6 @@ export class CollectionDetail implements OnInit, OnDestroy {
   private router = inject(Router);
 
   id = input.required<string>();
-
 
   item = computed(() => {
     const itemId = Number(this.id());

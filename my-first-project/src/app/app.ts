@@ -1,12 +1,14 @@
 import { Component, inject } from '@angular/core';
 import { collection } from './shared/collection';
-import { CollectionList } from './Components/collection-list/collection-list';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { LockServ } from './services/lock-serv';
 import { ErrorServ } from './services/error-serv';
+import { MatButton } from '@angular/material/button';
+import { MatToolbar } from '@angular/material/toolbar';
+import { MatIcon, MatIconRegistry } from '@angular/material/icon';
 
 @Component({
-  imports: [RouterOutlet, RouterLink],
+  imports: [RouterOutlet, RouterLink, MatButton, MatToolbar, MatIcon],
   selector: 'app-root',
   standalone: true,
   styleUrl: './app.scss',
@@ -15,6 +17,7 @@ import { ErrorServ } from './services/error-serv';
 export class AppComponent {
   lockServ = inject(LockServ);
   errorServ = inject(ErrorServ);
+  private iconRegistry = inject(MatIconRegistry);
   //create array with 6 instances of my collection
   collection: collection[] = [
     {

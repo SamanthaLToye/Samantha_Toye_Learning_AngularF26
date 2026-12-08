@@ -18,6 +18,14 @@ html {
       density: 0,
     )
   );
+  --mat-sys-background: light-dark(#f5f6f8, #121316);
+  --mat-sys-surface: light-dark(#f5f6f8, #121316);
+  --mat-sys-surface-container-lowest: light-dark(#ffffff, #0d0e11);
+  --mat-sys-surface-container-low: light-dark(#eff1f4, #1a1c20);
+  --mat-sys-surface-container: light-dark(#e8eaef, #202227);
+  --mat-sys-surface-container-high: light-dark(#e0e3e9, #292c32);
+  --mat-sys-surface-container-highest: light-dark(#d8dce3, #33373e);
+  --mat-sys-outline-variant: light-dark(#c5c9d2, #434750);
 }
 
 body {

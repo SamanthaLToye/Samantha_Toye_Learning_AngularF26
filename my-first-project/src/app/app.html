@@ -1,17 +1,25 @@
 @if (errorServ.errorMessage(); as errorMess) {
-  <div class="error-banner" style="background-color: burlywood">
+  <div class="error-banner">
     <span>{{ errorMess }}</span>
-    <button (click)="errorServ.clearError()">
+    <button matButton="outlined" type="button" (click)="errorServ.clearError()">
       Dismiss
     </button>
   </div>
 }
+<header class="page-header">
+<h1 class="page-title">Collection Admin Mode</h1>
 
-<nav>
-  <a routerLink="/items">Item List</a><br>
-  <a routerLink="/items/new">Add New Item</a><br>
-  <button (click)="lockServ.toggleLock()">
-    {{ lockServ.guardLock() ? 'Unlock Editing? (Lock is: ON)' : 'Lock Editing? (Lock is: OFF)' }}
+<mat-toolbar class="app-toolbar">
+<div class="nav-links">
+  <a matButton="text" routerLink="/items">Item List</a>
+  <a matButton="text" routerLink="/items/new">Add Item</a>
+</div>
+  <span class="spacer"></span>
+
+  <button matButton="outlined" type="button" (click)="lockServ.toggleLock()">
+    <mat-icon>{{ lockServ.guardLock() ? 'lock' : 'lock_open' }}</mat-icon>
+    {{ lockServ.guardLock() ? 'Unlock Editing (Lock: ON)' : 'Lock Editing (Lock: OFF)' }}
   </button>
-</nav>
+</mat-toolbar>
+</header>
 <router-outlet></router-outlet>
