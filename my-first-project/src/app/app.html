@@ -6,14 +6,29 @@
     </button>
   </div>
 }
+<mat-sidenav-container class="app-sidenav-container">
+  <mat-sidenav #sidenav mode="over">
+  <mat-nav-list>
+    <a mat-list-item routerLink="/items" (click)="closeSidenav()">Item List</a>
+    <a mat-list-item routerLink="/items/new" (click)="closeSidenav()">Add Item</a>
+  </mat-nav-list>
+  </mat-sidenav>
+
+<mat-sidenav-content>
 <header class="page-header">
 <h1 class="page-title">Collection Admin Mode</h1>
 
 <mat-toolbar class="app-toolbar">
+  @if (isHandset()) {
+    <button matIconButton type="button" (click)="sidenav.toggle()">
+      <mat-icon>menu</mat-icon>
+    </button>
+  } @else {
 <div class="nav-links">
   <a matButton="text" routerLink="/items">Item List</a>
   <a matButton="text" routerLink="/items/new">Add Item</a>
 </div>
+  }
   <span class="spacer"></span>
 
   <button matButton="outlined" type="button" (click)="lockServ.toggleLock()">
@@ -23,3 +38,5 @@
 </mat-toolbar>
 </header>
 <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>

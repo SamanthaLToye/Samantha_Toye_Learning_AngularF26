@@ -83,3 +83,11 @@ works with my Collection to filter items if someone is looking for an item they 
 #### Pagination 
 
 * I used the Client-side approach to support my app because the Collection is already set to load items in my list and filter them with a search bar. I adjusted the page to slice the full list and display the current page with `<mat-paginator>`.
+
+### Responsive Navigation
+
+#### Phone View
+![Phone navigation menu open](src/screenshots/itemlist.png)
+
+#### Desktop View
+![Desktop navigation toolbar](src/screenshots/desktoppage.png)
