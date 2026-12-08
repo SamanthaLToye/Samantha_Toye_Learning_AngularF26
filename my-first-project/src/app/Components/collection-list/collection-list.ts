@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { CollectionListItem} from '../collection-list-item/collection-list-item';
 import { collectionEv } from '../../shared/collectionEv';
 import { CollectionServ } from '../../services/collection-serv';
@@ -10,6 +10,7 @@ import { MatIcon } from '@angular/material/icon';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { MatTab, MatTabGroup } from '@angular/material/tabs';
 import { MatButton } from '@angular/material/button';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
 
 @Component({
   imports: [
@@ -25,6 +26,7 @@ import { MatButton } from '@angular/material/button';
     MatButton,
     MatLabel,
     MatInput,
+    MatPaginator,
   ],
   selector: 'app-collection-list',
   styleUrl: './collection-list.scss',
@@ -36,6 +38,12 @@ export class CollectionList {
   protected savedServ = inject(SavedServ);
 
   collectible = this.CollectionServ.CollectionList;
+
+  //Part 4 A.10: add a mat-paginator to your main list use signal for pageIndex, pageSize and 3 pageSizeOptions
+  protected pageIndex = signal(0);
+  protected pageSize = signal(6);
+  protected readonly pageSizeOptions = [3, 6, 12];
+
   //add in a computed to the collection list for the search key query
   protected filteredItems = computed(() => {
     const query = this.savedServ.searchQuery().trim().toLowerCase();
@@ -52,10 +60,27 @@ export class CollectionList {
         (item.category ?? '').toLowerCase().includes(query),
     );
   });
+
+  //total items for the paginator length
+  protected totalItems = computed(() => this.filteredItems().length);
+
+  //slice the filtered items on the page
+  protected paginatedItems = computed(() => {
+    const startIndex = this.pageIndex() * this.pageSize();
+    return this.filteredItems().slice(startIndex, startIndex + this.pageSize());
+  });
+
+  //update page signal from paginator event
+  protected onPageChange(event: PageEvent): void {
+    this.pageIndex.set(event.pageIndex);
+    this.pageSize.set(event.pageSize);
+  }
+
   //update the search query signal as user enters name or category
   protected onSearchChange(event: Event): void {
     const input = event.target as HTMLInputElement;
     this.savedServ.setSearchQuery(input.value);
+    this.pageIndex.set(0);
   }
   handleItemClick(event: collectionEv): void {
     console.log(`Collectible ID ${event.id} action: ${event.action}`);

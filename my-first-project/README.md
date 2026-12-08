@@ -79,3 +79,7 @@ works with my Collection to filter items if someone is looking for an item they 
 | `app.html`                    | `<mat-icon>`, `matButton`, `<mat-toolbar>`                                                                        | Renders the top bar with navigation links (`Item List`, `Add Item`) with the editing `lock/unlock` icons and button.                                               |                                    
 | `collection-list.html`        | `<mat-form-field>`, `<mat-label>`, `matInput`, `<mat-icon>`, `<mat-tab-group>`, `<mat-tab>`, `<mat-progress-bar>` | Provides the search input, loading progress bar, and tabs to switch from **Collection Cards** to **All Items Overview** with `View Details` button for admin mode. |
 
+
+#### Pagination 
+
+* I used the Client-side approach to support my app because the Collection is already set to load items in my list and filter them with a search bar. I adjusted the page to slice the full list and display the current page with `<mat-paginator>`.

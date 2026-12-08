@@ -30,7 +30,7 @@
   <mat-tab-group>
     <mat-tab label="Collection Cards">
       <div class="cards-grid">
-  @for (c of filteredItems(); track c.id){
+  @for (c of paginatedItems(); track c.id){
 
     <app-collection-list-item [hoverColor]="'#5d87c1'" [item]="c" (itemClicked)="handleItemClick($event)"/>
   } @empty {
@@ -39,7 +39,7 @@
       </div>
     </mat-tab>
     <mat-tab label="All Items Overview">
-      @for (c of filteredItems(); track c.id){
+      @for (c of paginatedItems(); track c.id){
         <div class="overview-row">
           <span><strong>{{ c.name }}</strong> - {{ c.category }} (${{ c.value }})</span>
           <button matButton="outlined" [routerLink]="['/items', c.id]">View Details</button>
@@ -49,6 +49,16 @@
       }
     </mat-tab>
   </mat-tab-group>
+
+  <!-- Added the paginator to the html to display the items length, page details, and aria-length -->
+  <mat-paginator
+    [length]="totalItems()"
+    [pageIndex]="pageIndex()"
+    [pageSize]="pageSize()"
+    [pageSizeOptions]="pageSizeOptions"
+    (page)="onPageChange($event)"
+    aria-label="Select page of collectible items"
+    />
 }
   <p class="config-info" style="margin-top: 600px;">Website: {{ CollectionServ.apiBaseUrl }}</p>
 </div>
